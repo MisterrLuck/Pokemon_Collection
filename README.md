@@ -9,12 +9,25 @@ git pull https://github.com/MisterrLuck/Pokemon_Collection.git
 cd Pokemon_Collection # This might be wrong idrk
 python -m venv .venv
 pip install -r requirements.txt
+```
+
+You will have to setup a secret key for the login manager. IDK why, there are no passwords. It doesn't matter what the key actually is, as long as it is "secret".
+
+Run this line to create the secret key for you.
+```bash
+python -c 'import secrets; print(secrets.token_hex())' | awk '{print "SECRET_KEY="$1}'
+```
+
+Navigate to the src directory to run the application
+```bash
 cd src/
 ```
+
 To run the app on only the host computer, run
 ```bash
 flask run
 ```
+
 To run the app on the local network, run
 ```bash
 flask run --host=0.0.0.0

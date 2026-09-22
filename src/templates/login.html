@@ -4,11 +4,11 @@
 
 {% block content %}
 <form method="POST">
-		<p>Name <input type="text" name="username" /></p>
-		<p><input type="submit" value="Submit" /></p>
+	<p>Name <input type="text" name="username" /></p>
+	<p><input type="submit" value="Submit" /></p>
 
-		{% if error %}
-				<p>Not a valid username</p>
-		{% endif %}
+	{% if error %}
+		<p>Not a valid username</p>
+	{% endif %}
 </form>
 {% endblock %}
