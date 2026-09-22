@@ -15,7 +15,7 @@ You will have to setup a secret key for the login manager. IDK why, there are no
 
 Run this line to create the secret key for you.
 ```bash
-python -c 'import secrets; print(secrets.token_hex())' | awk '{print "SECRET_KEY="$1}'
+python -c 'import secrets; print(secrets.token_hex())' | awk '{print "SECRET_KEY="$1}' > .env
 ```
 
 Navigate to the src directory to run the application
