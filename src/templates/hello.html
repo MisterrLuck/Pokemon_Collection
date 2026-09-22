@@ -4,8 +4,8 @@
 {% block content %}
 	<h1>Hello this is a header</h1>
 
-	{% if username %}
-	  <p>Hello {{ username }}!</p>
+	{% if current_user.is_authenticated %}
+	  <p>Hello {{ current_user.name }}!</p>
 	{% else %}
 	  <p>Hello Unknown :(</p>
 	{% endif %}
