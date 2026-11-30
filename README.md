@@ -8,6 +8,7 @@ It is built in python using Flask
 git pull https://github.com/MisterrLuck/Pokemon_Collection.git
 cd Pokemon_Collection # This might be wrong idrk
 python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
