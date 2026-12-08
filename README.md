@@ -1,37 +1,58 @@
 # Pokemon Collection Tracker
+
 This is a simple web app used to keep track of your pokemon card collection.
-It is built in python using Flask
+It is built in python using Flask.
 
 ## Setup
 
+The login manager needs a secret key to work. It doesn't actually matter what the key is, so you can make use of the python secrets library.
 ```bash
-git pull https://github.com/MisterrLuck/Pokemon_Collection.git
-cd Pokemon_Collection # This might be wrong idrk
+python -c 'import secrets; print(secrets.token_hex())' | awk '{print "SECRET_KEY="$1}' > .env
+```
+
+### UV
+
+It is recommended to use the `uv` package manager to set up the project. This will ensure the correct version of python is being used.
+
+```bash
+uv sync
+```
+
+To run the program, make sure you're in the src directory.
+```bash
+cd src/
+uv run flask run
+```
+
+This will run the web application locally. To run it on the local network, you have to change the host flag.
+
+```bash
+uv run flask run --host=0.0.0.0
+```
+
+### Venv
+
+If you don't want to use `uv`, then you can just use venv and pip.
+
+> This won't ensure that the correct python version is being used, and may cause problems with older or newer versions.
+
+```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-You will have to setup a secret key for the login manager. IDK why, there are no passwords. It doesn't matter what the key actually is, as long as it is "secret".
-
-Run this line to create the secret key for you.
-```bash
-python -c 'import secrets; print(secrets.token_hex())' | awk '{print "SECRET_KEY="$1}' > .env
-```
-
-Navigate to the src directory to run the application
+To run the program, make sure you're in the src directory.
 ```bash
 cd src/
-```
-
-To run the app on only the host computer, run
-```bash
 flask run
 ```
 
-To run the app on the local network, run
+This will run the web application locally. To run it on the local network, you have to change the host flag.
 ```bash
 flask run --host=0.0.0.0
 ```
 
-This will output an ip address in which the program is running. Just navigate to the URL in your web browser
+## Usage
+
+
