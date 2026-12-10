@@ -19,8 +19,8 @@ class Expansion(Base):
     id = Column(Integer, primary_key=True)
     user = Column(String(30))
 
-    name = Column(String(100), unique=True, nullable=False)
-    slug = Column(String(100), unique=True, nullable=False)
+    name = Column(String(100))
+    slug = Column(String(100))
     logo_url = Column(String(200))
 
     def __init(self, user=None, name=None, slug=None, logo_url=None):
