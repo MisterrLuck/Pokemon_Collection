@@ -10,6 +10,12 @@ The login manager needs a secret key to work. It doesn't actually matter what th
 python -c 'import secrets; print(secrets.token_hex())' | awk '{print "SECRET_KEY="$1}' > .env
 ```
 
+You will need an api key from [vendortools](https://api.vendortools.net/).
+```bash
+TCG_KEY=your_key
+TCG_SECRET=your_secret
+```
+
 ### UV
 
 It is recommended to use the `uv` package manager to set up the project. This will ensure the correct version of python is being used.
@@ -52,7 +58,4 @@ This will run the web application locally. To run it on the local network, you h
 ```bash
 flask run --host=0.0.0.0
 ```
-
-## Usage
-
 
