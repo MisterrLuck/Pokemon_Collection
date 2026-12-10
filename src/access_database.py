@@ -1,5 +1,6 @@
 from database import init_db, db_session
-from models import User, Card
+from models import User, Card, Expansion
+
 init_db()
 
 def add_users():

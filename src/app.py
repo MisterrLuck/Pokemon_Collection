@@ -6,8 +6,9 @@ from flask_login import LoginManager, login_user, current_user, logout_user
 from dotenv import load_dotenv
 import os
 from database import db_session, init_db
-from models import User, Card
+from models import User, Card, Expansion
 from access_database import add_users
+from tcg_database import request_simplified_cards, check_expansion
 
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY")
@@ -17,6 +18,7 @@ login_manager.init_app(app)
 
 init_db()
 add_users()
+
 
 # My own login_required decorator
 def need_login(func):
@@ -38,6 +40,7 @@ def load_user(user_id):
 def shutdown_session(exception=None):
     db_session.remove()
 
+
 @app.route("/")
 def hello_world():
     return redirect(url_for("home"))
@@ -45,12 +48,61 @@ def hello_world():
 @app.route("/home")
 @need_login
 def home():
-    cards = Card.query.filter_by(user="Josh").all()
-    # cards = Card.query.all()
-    return render_template("home.html", cards=cards)
+    expansions = Expansion.query.filter_by(user=current_user.name).all()
+    return render_template("home.html", expansions=expansions)
+
+@app.route("/expansion/<slug>")
+@need_login
+def view_expansion(slug: str):
+    cards = Card.query.filter_by(expansion_slug=slug).all()
+    return render_template("view_expansion.html", cards=cards)
+
+@app.route("/new_expansion", methods=["GET", "POST"])
+@need_login
+def add_expansion():
+    error = False
+
+    if request.method == "POST":
+        expansion_name = request.form["name"]
+
+        details = check_expansion(expansion_name)
+        if not details:
+            error = True
+        else:
+            expansion = Expansion(user=current_user.name, name=details["name"], slug=details["slug"], logo_url=details["logoUrl"])
+
+            # TODO: Maybe move to a separate function
+            cards = request_simplified_cards(expansion_name)
+            for card in cards:
+                c = Card(user=current_user.name, name=card["name"], slug=card["slug"], expansion_slug=details["slug"], image_url=card["image_url"], count=0)
+                db_session.add(c)
+
+            db_session.add(expansion)
+            db_session.commit()
+            return redirect(url_for("home"))
+
+    return render_template("new_expansion.html", error=error)
+
+@app.route("/new_card", methods=["GET", "POST"])
+@need_login
+def new_card():
+    if request.method == "POST":
+        card_name = request.form["name"]
+        card_slug = request.form["set"]
+        expansion_slug = ""
+        image_url = ""
+        count = request.form["count"]
+        
+        card = Card(current_user.name, card_name, card_slug, expansion_slug, image_url, count)
+        db_session.add(card)
+        db_session.commit()
+
+        return redirect(url_for("home"))
+
+    return render_template("new_card.html")
+
 
 @app.route("/view")
-@app.route("/view/")
 @app.route("/view/<card_id>")
 @need_login
 def view_card(card_id=None):
@@ -60,31 +112,6 @@ def view_card(card_id=None):
     else:
         card = None
     return render_template("view_card.html", card=card)
-
-@app.route("/new", methods=["GET", "POST"])
-@need_login
-def new_card():
-    if request.method == "POST":
-        card_name = request.form["name"]
-        poke_id = request.form["poke_id"]
-        first_num = request.form["first_num"]
-        second_num = request.form["second_num"]
-        type = request.form["type"]
-        set_name = request.form["set"]
-        count = request.form["count"]
-        
-        card = Card(card_name, "Josh", type, poke_id, first_num, second_num, count, set_name)
-        db_session.add(card)
-        db_session.commit()
-        return redirect(url_for("home"))
-
-    return render_template("new_card.html")
-
-# TODO: Create search bar and search results
-@app.route("/search")
-@need_login
-def search():
-    pass
 
 # TODO: Keep track of login user
 @app.route("/login", methods=["GET", "POST"])
@@ -123,9 +150,8 @@ def logout():
 def hello():
     return render_template("hello.html")
 
-@app.route("/upload", methods=["GET", "POST"])
-def upload_file():
-    if request.method == "POST":
-        f = request.files["the_file"]
-        f.save("/var/www/images/uploaded_image.png")
-
+# TODO: Create search bar and search results
+@app.route("/search")
+@need_login
+def search():
+    pass

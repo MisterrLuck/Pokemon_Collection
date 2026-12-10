@@ -11,10 +11,12 @@
 			{% if current_user.is_authenticated %}
 				<a class="main-bar" href="{{ url_for('home') }}">Collection</a>
 				<a class="main-bar" href="{{ url_for('logout') }}">Logout</a>
+
 			{% else %}
-			<a class="main-bar" href="{{ url_for('login') }}">Login</a>
+				<a class="main-bar" href="{{ url_for('login') }}">Login</a>
+
 			{% endif %}
-			<a class="main-bar" href="{{ url_for('hello') }}">Hello</a>
+				<a class="main-bar" href="{{ url_for('hello') }}">Hello</a>
 		</nav>
 	{% block content %}{% endblock %}
 	</body>

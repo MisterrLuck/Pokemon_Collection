@@ -4,16 +4,15 @@
 {% block title %}Pokemon Card Collection{% endblock %}
 
 {% block content %}
-		<a id="new-card" href="{{ url_for('new_card') }}">Add Card</a>
+<p><a id="new-expansion" href="{{ url_for('add_expansion') }}">Add Expansion</a></p>
 
-		{% for card in cards %}
-			<div class="card">
-				<h2>{{ card.name }}</h2>
-				<p>{{ card.first_num }} / {{ card.second_num }}</p>
-				<p>Count: {{ card.count }}</p>
-			</div>
-		{% else %}
-			<h3 id="no-cards">No cards in your collection :(</h3>
-		{% endfor %}
+	{% for expansion in expansions %}
+		<div class="expansion-label">
+			<h2><a href="{{ url_for('view_expansion', slug=expansion.slug) }}">{{ expansion.name }}</a></h2>
+			<img src="{{ expansion.logo_url }}">
+		</div>
+	{% else %}
+		<h3 id="no-sets">No sets in your collection :(</h3>
+	{% endfor %}
 
 {% endblock %}

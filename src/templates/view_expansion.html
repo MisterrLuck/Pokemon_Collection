@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}View Expansion{% endblock %}
+
+{% block content %}
+	{% for card in cards %}
+		<div class="small-card">
+			<p>{{ card.name }}</p>
+			<img src="{{ card.image_url }}">
+			<p>x{{ card.count }}</p>
+		</div>
+	{% endfor %}
+
+{% endblock %}
