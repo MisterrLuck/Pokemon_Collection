@@ -1,11 +1,11 @@
 # The main entry point to the app
-# url_for is for the function
+# url_for is the function
 
 from flask import Flask, request, render_template, make_response, redirect, abort, url_for
 from flask_login import LoginManager, login_user, current_user, logout_user
 from dotenv import load_dotenv
 import os
-from database import db_session
+from database import db_session, init_db
 from models import User, Card
 
 app = Flask(__name__)
@@ -13,6 +13,8 @@ app.secret_key = os.getenv("SECRET_KEY")
 
 login_manager = LoginManager()
 login_manager.init_app(app)
+
+init_db()
 
 # My own login_required decorator
 def need_login(func):
@@ -68,6 +70,7 @@ def new_card():
         type = request.form["type"]
         set_name = request.form["set"]
         count = request.form["count"]
+        
         card = Card(card_name, "Josh", type, poke_id, first_num, second_num, count, set_name)
         db_session.add(card)
         db_session.commit()
@@ -84,7 +87,7 @@ def search():
 # TODO: Keep track of login user
 @app.route("/login", methods=["GET", "POST"])
 def login():
-    error = None
+    error = False
 
     # Submitted login details
     if request.method == "POST":
@@ -100,7 +103,7 @@ def login():
             temp = redirect(url_for("hello"))
             return temp
         else:
-            error = "Invalid username"
+            error = True
 
     # launches login if GET method or if error
     return render_template("login.html", error=error)
