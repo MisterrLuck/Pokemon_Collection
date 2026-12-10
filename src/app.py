@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 import os
 from database import db_session, init_db
 from models import User, Card
+from access_database import add_users
 
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY")
@@ -15,6 +16,7 @@ login_manager = LoginManager()
 login_manager.init_app(app)
 
 init_db()
+add_users()
 
 # My own login_required decorator
 def need_login(func):
